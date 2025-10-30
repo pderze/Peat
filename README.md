@@ -1,2 +1,22 @@
-# Peat
-En PEAT Pisos Industriales somos líderes en pisos epoxi de alto tránsito, pulido de hormigón y recubrimientos autonivelantes. Ofrecemos soluciones industriales duraderas, estéticas y seguras en todo Uruguay, con materiales de alta calidad y un equipo técnico comprometido con la excelencia.
+{
+  "name": "Node+Python",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": { "version": "3.11" }
+  },
+  "postCreateCommand": "npm ci || true && pip install -r requirements.txt || true",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "ms-python.python",
+        "github.vscode-github-actions"
+      ]
+    }
+  },
+  "forwardPorts": [3000, 8000],
+  "portsAttributes": {
+    "3000": { "label": "Web App" },
+    "8000": { "label": "API" }
+  }
+}
